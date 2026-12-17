@@ -1,0 +1,58 @@
+/* Estilos base del documento, tipografia general, seleccion de texto y accesibilidad */
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--fondo-pagina);
+  color: var(--texto-principal);
+}
+
+body {
+  font-family: var(--fuente-texto);
+  background-color: var(--fondo-pagina);
+  color: var(--texto-principal);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tipografia serif elegante para nombres y encabezados */
+.fuente-titulo {
+  font-family: var(--fuente-titulos);
+  letter-spacing: -0.015em;
+}
+
+/* Tipografia monoespaciada para fechas, codigos y etiquetas tecnicas */
+.fuente-mono {
+  font-family: var(--fuente-mono);
+}
+
+/* Color de seleccion coherente con el acento burdeos */
+::selection {
+  background-color: rgba(156, 29, 53, 0.16);
+  color: var(--burdeos-oscuro);
+}
+
+/* Contorno visible al navegar con teclado por accesibilidad */
+:focus-visible {
+  outline: 2px solid var(--burdeos);
+  outline-offset: 3px;
+}
+
+/* Barra lateral discreta */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fondo-pagina);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8aba3;
+  border-radius: 999px;
+  border: 2px solid var(--fondo-pagina);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--burdeos);
+}

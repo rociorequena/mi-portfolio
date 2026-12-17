@@ -1,0 +1,143 @@
+/* Clases reutilizables de la interfaz: cajas, botones, etiquetas, campos y animaciones ligeras */
+
+/* Panel blanco con linea estructural fina y transicion sobria al pasar el raton */
+.panel {
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--linea-suave);
+  border-radius: 1rem;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.panel-interactivo:hover {
+  border-color: var(--burdeos-borde);
+  box-shadow: 0 14px 32px -22px rgba(24, 20, 22, 0.22);
+  transform: translateY(-2px);
+}
+
+/* Panel de contraste en negro carbon para destacar bloques clave (como experiencia laboral) */
+.panel-oscuro {
+  background: linear-gradient(155deg, #1b1518 0%, #26181d 100%);
+  color: #f8f4ef;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+}
+
+/* Boton principal en rojo burdeos con letras blancas */
+.boton-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.45rem;
+  border-radius: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: var(--burdeos);
+  border: 1px solid var(--burdeos-oscuro);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.boton-principal:hover {
+  background-color: var(--burdeos-oscuro);
+  transform: translateY(-1px);
+}
+
+/* Boton secundario en blanco con borde de linea fina */
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--texto-principal);
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--linea-fuerte);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.boton-secundario:hover {
+  border-color: var(--burdeos);
+  color: var(--burdeos);
+  transform: translateY(-1px);
+}
+
+/* Etiqueta compacta para herramientas y tecnologias */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 0.45rem;
+  font-size: 0.75rem;
+  font-family: var(--fuente-mono);
+  color: var(--texto-secundario);
+  background-color: var(--fondo-pagina);
+  border: 1px solid var(--linea-suave);
+}
+
+/* Estilo comun de los inputs y textarea del formulario de contacto */
+.campo-formulario {
+  width: 100%;
+  border-radius: 0.65rem;
+  border: 1px solid var(--linea-fuerte);
+  background-color: #ffffff;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.875rem;
+  color: var(--texto-principal);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo-formulario::placeholder {
+  color: var(--texto-suave);
+}
+
+.campo-formulario:focus {
+  outline: none;
+  border-color: var(--burdeos);
+  box-shadow: 0 0 0 3px rgba(156, 29, 53, 0.12);
+}
+
+/* Animacion suave de entrada al cambiar entre las paginas del portfolio */
+@keyframes aparecerPagina {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.entrada-pagina {
+  animation: aparecerPagina 0.35s ease-out both;
+}
+
+/* Pulso discreto en verde bosque para el indicador de disponibilidad y WhatsApp */
+@keyframes pulsoVerde {
+  0% {
+    box-shadow: 0 0 0 0 rgba(26, 99, 74, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(26, 99, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(26, 99, 74, 0);
+  }
+}
+
+.pulso-disponible {
+  animation: pulsoVerde 2.6s ease-in-out infinite;
+}
+
+/* Desactiva animaciones si el usuario tiene activado reducir movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  .entrada-pagina,
+  .pulso-disponible {
+    animation: none;
+  }
+}

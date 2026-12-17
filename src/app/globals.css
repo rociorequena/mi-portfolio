@@ -1,8 +1,7 @@
-/* archivo principal de estilos que se carga desde src/app/layout.tsx */
-/* primero cargo tailwind y luego mis 4 archivos css de src/styles en orden */
+/* Punto de entrada CSS cargado desde src/app/layout.tsx */
+/* Importa primero Tailwind CSS v4 y despues mis tres hojas organizadas de src/estilos/ */
 
 @import "tailwindcss";
-@import "../styles/tokens.css";
-@import "../styles/base.css";
-@import "../styles/components.css";
-@import "../styles/animations.css";
+@import "../estilos/variables.css";
+@import "../estilos/global.css";
+@import "../estilos/interfaz.css";

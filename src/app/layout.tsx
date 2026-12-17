@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { AmbientBackground } from "@/components/layout/AmbientBackground";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { WhatsAppFloatingButton } from "@/components/ui/WhatsAppButton";
-import { profileData } from "@/data/profile";
+import { Cabecera } from "@/componentes/Cabecera";
+import { Pie } from "@/componentes/Pie";
+import { BotonFlotanteWhatsapp } from "@/componentes/BotonWhatsapp";
+import { datosPerfil } from "@/datos/perfil";
 import "./globals.css";
 
-// titulo, descripcion y bloqueo de indexacion en buscadores (ni pagina ni imagenes en Google)
+// Metadatos generales de la web con bloqueo de indexacion en buscadores (ni pagina ni fotos en Google)
 export const metadata: Metadata = {
-  title: `${profileData.fullName} — ASIR, DAW & Ciberseguridad`,
+  title: `${datosPerfil.nombreCompleto} — Portfolio`,
   description:
-    "Portfolio profesional de Rocío Requena González: titulada en ASIR y estudiante de DAW, especializada en administración de sistemas, redes, desarrollo web y ciberseguridad.",
+    "Portfolio profesional de Rocío Requena González: titulada en ASIR y estudiante de DAW en Huércal-Overa, enfocada en sistemas, ciberseguridad y desarrollo web.",
   robots: {
     index: false,
     follow: false,
@@ -25,9 +24,8 @@ export const metadata: Metadata = {
   }
 };
 
-// plantilla principal que envuelve toda la web
-// aqui cargo las 3 fuentes de google y pongo los elementos comunes (fondo, menu, pie y boton de whatsapp)
-export default function RootLayout({ children }: { children: ReactNode }) {
+// Plantilla raiz compartida por las 5 paginas del portfolio (cabecera fija, contenido, pie y WhatsApp)
+export default function PlantillaRaiz({ children }: { children: ReactNode }) {
   return (
     <html lang="es">
       <head>
@@ -37,18 +35,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
-        {/* fuentes: cormorant para titulos elegantes, jakarta para textos y jetbrains para detalles tecnicos */}
+        {/* Carga las 3 familias tipograficas desde Google Fonts */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen antialiased">
-        <AmbientBackground />
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-        <WhatsAppFloatingButton />
+      <body className="flex min-h-screen flex-col antialiased">
+        <Cabecera />
+        <main className="flex-1">{children}</main>
+        <Pie />
+        <BotonFlotanteWhatsapp />
       </body>
     </html>
   );

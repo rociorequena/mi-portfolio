@@ -1,0 +1,35 @@
+/* Variables globales de color, tipografia y bordes del portfolio */
+/* Paleta equilibrada en marfil porcelana, blanco, negro carbon, rojo burdeos y verde bosque */
+
+:root {
+  /* Superficies claras principales */
+  --fondo-pagina: #f5f1ea;
+  --fondo-suave: #ebe4da;
+  --fondo-tarjeta: #ffffff;
+  --fondo-oscuro: #181416;
+  --fondo-oscuro-suave: #241d20;
+
+  /* Colores de acento en armonía con el retrato */
+  --burdeos: #9c1d35;
+  --burdeos-oscuro: #731426;
+  --burdeos-suave: rgba(156, 29, 53, 0.08);
+  --burdeos-borde: rgba(156, 29, 53, 0.32);
+
+  --verde-bosque: #1a634a;
+  --verde-suave: rgba(26, 99, 74, 0.09);
+  --verde-borde: rgba(26, 99, 74, 0.28);
+
+  /* Textos con alto contraste sobre fondo claro */
+  --texto-principal: #181416;
+  --texto-secundario: #4b4346;
+  --texto-suave: #756b6e;
+
+  /* Lineas estructurales tipo dossier/prensa */
+  --linea-suave: rgba(24, 20, 22, 0.11);
+  --linea-fuerte: rgba(24, 20, 22, 0.22);
+
+  /* Familias tipograficas cargadas desde Google Fonts en src/app/layout.tsx */
+  --fuente-titulos: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --fuente-texto: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --fuente-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
