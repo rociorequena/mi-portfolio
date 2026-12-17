@@ -1,0 +1,29 @@
+# Dependencias y artefactos de Next.js
+/node_modules
+/.pnp
+.pnp.*
+/.next/
+/out/
+/build
+
+# Logs y depuración
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Variables de entorno locales (nunca subir secretos ni correo personal al repo)
+.env
+.env*.local
+
+# Fotos personales locales (se suben por separado a la VPS, nunca a GitHub)
+public/images/*.jpg
+public/images/*.jpeg
+public/images/*.png
+public/images/*.webp
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts

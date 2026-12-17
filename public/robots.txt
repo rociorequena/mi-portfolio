@@ -1,0 +1,3 @@
+# Prohibe el rastreo y la indexacion de toda la web y sus imagenes en buscadores (Google, Bing, etc.)
+User-agent: *
+Disallow: /
